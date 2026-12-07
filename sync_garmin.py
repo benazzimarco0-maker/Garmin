@@ -5,7 +5,7 @@ import tempfile
 from typing import Any, Callable
 
 from garminconnect import Garmin
-from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
@@ -96,11 +96,14 @@ def collect_activities(api: Garmin, limit: int = 10) -> list[dict[str, Any]]:
 
 
 def get_drive_service():
-    """Inizializza il client Google Drive tramite Service Account."""
-    sa_info = json.loads(os.environ["GDRIVE_SERVICE_ACCOUNT_JSON"])
-    credentials = service_account.Credentials.from_service_account_info(
-        sa_info,
-        scopes=["https://www.googleapis.com/auth/drive"],
+    """Inizializza il client Google Drive tramite credenziali OAuth utente."""
+    credentials = Credentials(
+        token=None,
+        refresh_token=os.environ["GDRIVE_REFRESH_TOKEN"],
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["GDRIVE_CLIENT_ID"],
+        client_secret=os.environ["GDRIVE_CLIENT_SECRET"],
+        scopes=["https://www.googleapis.com/auth/drive.file"],
     )
     return build("drive", "v3", credentials=credentials)
 
