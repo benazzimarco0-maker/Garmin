@@ -2,7 +2,6 @@ name: Garmin Daily Sync to Google Drive
 
 on:
   schedule:
-    # Esegue ogni giorno alle 06:00 UTC (07:00 CET / 08:00 CEST)
     - cron: '0 6 * * *'
   workflow_dispatch:
 
@@ -30,6 +29,8 @@ jobs:
           GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
           GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
           GARMIN_TOKENS_JSON: ${{ secrets.GARMIN_TOKENS_JSON }}
-          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python sync_garmin.py
